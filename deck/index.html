@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnergyMind Tunisia · TSYP14 pitch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%230b1a2b' stroke='%233ad6ff' stroke-width='2'/%3E%3Cpath d='M18 6 10 18h6l-2 8 8-12h-6z' fill='%23ffb547'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="vignette"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="mark" viewBox="0 0 64 64">
+    <rect x="4" y="4" width="56" height="56" rx="16" fill="#0b1a2b" stroke="#3ad6ff" stroke-width="2.5"/>
+    <circle cx="32" cy="32" r="17" fill="none" stroke="#3ad6ff" stroke-opacity=".35" stroke-width="2"/>
+    <path d="M36 13 22 35h10l-4 16 14-22H32z" fill="#ffb547"/>
+  </symbol>
+</defs></svg>
+
+<main id="stage">
+
+<!-- ================= 1 · THE PROBLEM (Speaker A) ================= -->
+<section class="scene" id="sami" data-chapter="The problem" data-mood="dark" data-cam="wide">
+  <div class="col-left">
+    <p class="eyebrow amber">STEG · one district office</p>
+    <h1 class="h-xl">Meet Sami.</h1>
+    <p class="lede">He runs meter reading for a STEG district.</p>
+    <div class="chips">
+      <div class="chip" data-s="1"><span class="dot cyan"></span>A technician at every door <i>city: every 4 months</i></div>
+      <div class="chip" data-s="2"><span class="dot amber"></span>In between: an estimated bill</div>
+      <div class="chip" data-s="3"><span class="dot red"></span>Or a number the client types in himself</div>
+    </div>
+  </div>
+  <p class="source">STEG: index read every 4 months in cities, every 6 in rural areas; bills every 2 months; self-reading online or by photo. Sami is an illustrative character.</p>
+  <aside class="notes" data-who="SPEAKER A"><p>Meet Sami. He runs meter reading for a STEG district. ▸ His technicians knock on doors to read meters: once every four months in the city. ▸ In between? Estimated bills, ▸ or a number the client types in himself.</p></aside>
+</section>
+
+<section class="scene" id="numbers" data-chapter="The problem" data-mood="dark" data-cam="top">
+  <p class="eyebrow amber">STEG, today</p>
+  <h2 class="h-m">The scale of Sami's job.</h2>
+  <div class="stats">
+    <div class="stat"><div class="num">4.7 M</div><div class="lbl">electricity customers<small>STEG, 2025</small></div></div>
+    <div class="stat" data-s="1"><div class="num">10 M+</div><div class="lbl">home visits a year to read meters<small>our estimate: 2 to 3 readings per meter</small></div></div>
+    <div class="stat" data-s="2"><div class="num red">19 %</div><div class="lbl">of the electricity produced is never billed<small>STEG official, Sept 2026</small></div></div>
+  </div>
+  <p class="source">Sources: STEG customer figures (4.494 M in 2023, ≈ 4.7 M in 2025); Mosaïque FM and La Presse, 21 Sep 2026.</p>
+  <aside class="notes" data-who="SPEAKER A"><p>Four point seven million customers, ▸ ten million visits a year, ▸ and still nineteen percent of the electricity is never billed.</p></aside>
+</section>
+
+<section class="scene" id="smart" data-chapter="The problem" data-mood="dark" data-cam="top">
+  <p class="eyebrow">Smart meters</p>
+  <h2 class="h-m">Smart meters should fix this.</h2>
+  <div style="display:grid;grid-template-columns:600px 1fr;gap:50px;margin-top:44px;align-items:center">
+    <div><div class="waffle"></div><p class="muted" style="margin-top:14px;font:13px var(--mono)">100 STEG meters</p></div>
+    <div style="display:flex;flex-direction:column;gap:26px">
+      <div data-s="1"><div class="h-l cyan">&lt; 2 in 100</div><p class="lede" style="margin-top:6px">are smart today<br><span class="muted" style="font-size:16px">86,000 of 4.7 million, March 2026</span></p></div>
+      <div data-s="2"><div class="h-l amber">9 in 10</div><p class="lede" style="margin-top:6px">still read by hand, even after<br>500,000 this year</p></div>
+    </div>
+  </div>
+  <p class="source">Sources: AllAfrica, April 2026 (86,000 installed; 500,000 by end 2026); AFD smart-grid programme.</p>
+  <aside class="notes" data-who="SPEAKER A"><p>Smart meters should fix this. ▸ But today, fewer than two meters in a hundred are smart. ▸ Even after this year, nine homes in ten are still read by hand.</p></aside>
+</section>
+
+<section class="scene" id="losses" data-chapter="The problem" data-mood="alarm" data-cam="wide">
+  <p class="eyebrow red">What slips through</p>
+  <h2 class="h-m">And what slips through is expensive.</h2>
+  <div class="rows">
+    <div class="row" data-s="1"><div class="big red">700 M TND</div><div class="txt"><b>7 % of STEG's electricity is stolen</b>, every year: illegal connections and tampered meters.</div></div>
+    <div class="row" data-s="2"><div class="big amber">−166 ‰</div><div class="txt">on every kWh already: sold at <b>290.7</b> millimes, produced at <b>456.3</b>.</div></div>
+    <div class="row" data-s="3"><div class="big">18,000</div><div class="txt">crew interventions in <b>one heatwave week</b>, as demand passed 6,000 MW for 4,500 MW of capacity.</div></div>
+  </div>
+  <p class="source">Sources: La Presse / Mosaïque FM, Sep 2026 (19 % losses, ≈ 7 % theft); Order of Engineers (700 M TND); Managers.tn, Jun 2026 (tariff vs cost); AllAfrica, Aug 2026 (18,000 interventions); Webdo, WMC (summer 2026 peak).</p>
+  <aside class="notes" data-who="SPEAKER A"><p>And what slips through is expensive. ▸ Seven percent of STEG's electricity is stolen: seven hundred million dinars a year, ▸ on power it already sells below cost. ▸ And this summer's peaks meant eighteen thousand crew interventions in a single week.</p></aside>
+</section>
+
+<section class="scene" id="anomalies" data-chapter="The problem" data-mood="alarm" data-cam="low">
+  <p class="eyebrow red">What STEG must catch</p>
+  <h2 class="h-m">Hidden in the data.</h2>
+  <div class="fam">
+    <div class="card" data-s="1">
+      <span class="tag red">Tampering</span>
+      <h3>Falsified readings</h3>
+      <svg class="spark" viewBox="0 0 300 46"><path d="M0 30 C30 10 60 12 90 26 S150 40 180 22 210 8 240 24 270 38 300 22" stroke="#4a566b" fill="none" stroke-width="2"/><path d="M0 34 C30 22 60 23 90 31 S150 39 180 29 210 21 240 30 270 38 300 30" stroke="#ff5d5d" fill="none" stroke-width="2.4"/></svg>
+      <ul><li><b>Under-report</b>&nbsp; 40 to 70 % of real use</li><li><b>Replay</b>&nbsp;yesterday, copied exactly</li></ul>
+    </div>
+    <div class="card" data-s="2">
+      <span class="tag amber">Faulty meters</span>
+      <h3>Silent sensor problems</h3>
+      <svg class="spark" viewBox="0 0 300 46"><path d="M0 34 C25 14 50 20 80 26 S120 18 140 22 L300 22" stroke="#ffb547" fill="none" stroke-width="2.4"/><path d="M140 22 C170 30 200 14 230 28 S280 34 300 20" stroke="#4a566b" fill="none" stroke-width="2" stroke-dasharray="4 4"/></svg>
+      <ul><li><b>Frozen</b>&nbsp;or data lost</li><li><b>Drift</b>&nbsp;and noise</li><li><b>Bias</b>&nbsp;a few percent off, for months</li></ul>
+    </div>
+    <div class="card" data-s="3">
+      <span class="tag cyan">Real grid events</span>
+      <h3>The grid really moved</h3>
+      <svg class="spark" viewBox="0 0 300 46"><path d="M0 18 C30 10 60 14 90 16 S120 12 140 14 L150 42 L230 42 L240 16 C260 12 280 18 300 14" stroke="#3ad6ff" fill="none" stroke-width="2.4"/></svg>
+      <ul><li><b>Outage</b>&nbsp;1 to 5 houses</li><li><b>Undervoltage</b>&nbsp;the whole feeder sags</li><li><b>Transformer overload</b>&nbsp;102 to 131 %</li></ul>
+    </div>
+  </div>
+  <p class="punch" data-s="4">On a screen, <span class="red">they all look alike.</span></p>
+  <p class="source">The anomaly types and ranges are the ones injected and labelled in our dataset (EnergyMind anomaly catalogue, 10 anomalies by house type).</p>
+  <aside class="notes" data-who="SPEAKER A"><p>Hidden in that data are the anomalies STEG must catch. ▸ Tampering: a meter that under-reports, or replays yesterday. ▸ Faulty meters that freeze, drift, or read a few percent off. ▸ And real grid events: outages, voltage sags, overloaded transformers. ▸ On a screen, they all look alike.</p></aside>
+</section>
+
+<section class="scene" id="question" data-chapter="The problem" data-mood="dark" data-cam="h07">
+  <div class="question">
+    <p class="eyebrow">The question</p>
+    <h2 class="h-l">How can STEG trust every reading, before it becomes <span class="amber">a bill</span>, <span class="cyan">a crew</span>, or <span class="red">a cut-off</span>?</h2>
+  </div>
+  <aside class="notes" data-who="SPEAKER A"><p>So how can STEG trust every reading, before it becomes a bill, a crew, or a cut-off?</p></aside>
+</section>
+
+<!-- ================= 2 · THE IDEA (Speaker B) ================= -->
+<section class="scene" id="reveal" data-chapter="The idea" data-mood="calm" data-cam="wide">
+  <div class="col-left">
+    <div class="logo"><svg><use href="#mark"/></svg><span class="word">EnergyMind</span></div>
+    <p class="lede" data-s="1" style="font-size:30px;max-width:620px">A trust layer between meter data and <b>every automated action</b>.</p>
+    <div class="mantra" data-s="2">
+      <span>The model <span class="cyan">proposes</span>.</span>
+      <span>The evidence <span class="violet">confirms</span>.</span>
+      <span>People <span class="amber">decide</span>.</span>
+    </div>
+  </div>
+  <aside class="notes" data-who="SPEAKER B"><p>That's EnergyMind. ▸ A trust layer between meter data and every automated action. ▸ The model proposes. The evidence confirms. People decide.</p></aside>
+</section>
+
+<section class="scene" id="hood" data-chapter="The idea" data-mood="calm" data-cam="right">
+  <div class="col-left">
+    <p class="eyebrow">Our energy system</p>
+    <h2 class="h-m">One smart-metered neighbourhood.</h2>
+    <p class="lede">Where STEG's smart meters are going first.</p>
+    <div class="chips">
+      <div class="chip" data-s="1"><span class="dot cyan"></span>One 160 kVA transformer, 13 houses <i>SimBench LV feeder, adapted to Tunisia</i></div>
+      <div class="chip" data-s="2" data-mood="calm"><span class="dot cyan"></span>9 houses on the grid only</div>
+      <div class="chip" data-s="3" data-mood="pv"><span class="dot amber"></span>4 houses with solar panels and a home battery</div>
+    </div>
+  </div>
+  <p class="source">Dataset: 2018 at 15-minute steps · 544 injected faults · 454 hard negatives (normal events made to look like faults).</p>
+  <aside class="notes" data-who="SPEAKER B"><p>We built it for a smart-metered neighbourhood, where STEG's meters are going. ▸ One transformer, thirteen houses: ▸ nine on the grid only, ▸ four with solar panels and a home battery.</p></aside>
+</section>
+
+<section class="scene" id="box" data-chapter="The idea" data-mood="calm" data-cam="h12" data-dim>
+  <p class="eyebrow">The equipment</p>
+  <h2 class="h-m">The EnergyMind Box, in every house.</h2>
+  <div class="boxwrap">
+    <div class="device">
+      <div class="screen">H12 · 15-min step<br><b>U</b> 229.8 V · <b>I</b> 3.1 A · <b>P</b> 689 W<br>check meter: <b>agrees</b><br>stream → feeder gateway</div>
+      <div class="ports">
+        <div class="port"><span class="dot cyan"></span>Main meter, 3 phases</div>
+        <div class="port"><span class="dot violet"></span>Second check meter</div>
+        <div class="port"><span class="dot amber"></span>PV sensor</div>
+        <div class="port"><span class="dot green"></span>Battery & inverter</div>
+      </div>
+      <span class="brand">ENERGYMIND BOX</span><span class="led"></span>
+    </div>
+    <div class="audiences">
+      <div class="card" data-s="1"><span class="tag cyan">STEG operator</span><h3>Sees the whole neighbourhood</h3><p>Every house, the transformer, every alarm and its evidence.</p></div>
+      <div class="card" data-s="2"><span class="tag amber">The family</span><h3>Sees its own home</h3><p>Its consumption, its solar and battery, its alerts. Nothing about the neighbours.</p></div>
+    </div>
+  </div>
+  <aside class="notes" data-who="SPEAKER B"><p>In each house, an EnergyMind Box: the meter, a second check meter, and on solar homes, panel and battery sensors. ▸ STEG's operator sees the whole neighbourhood. ▸ The family sees its own home.</p></aside>
+</section>
+
+<section class="scene" id="sides" data-chapter="The idea" data-mood="pv" data-cam="wide" data-dim>
+  <p class="eyebrow">Two sides, two kinds of answers</p>
+  <h2 class="h-m">Each side needs different answers.</h2>
+  <div class="split">
+    <div class="card" data-s="1"><span class="tag cyan">For STEG</span>
+      <ul><li><span class="dot cyan"></span><b>Outage</b>, undervoltage, transformer overload</li><li><span class="dot red"></span><b>Tampering</b>: under-reporting, replayed data</li><li><span class="dot amber"></span><b>Faulty meters</b>: frozen, drift, noise, bias</li></ul></div>
+    <div class="card" data-s="2"><span class="tag amber">For the family</span>
+      <ul><li><span class="dot green"></span><b>Battery stopped charging</b> while the sun shines</li><li><span class="dot amber"></span><b>Solar panels shaded</b>: 30 to 70 % lost</li><li><span class="dot red"></span><b>My meter is wrong</b>, so my bill is wrong</li></ul></div>
+  </div>
+  <div class="note" data-s="3">During a power cut, the family sees the battery take over, and what it keeps running. If the battery fails to take over, they know first.</div>
+  <aside class="notes" data-who="SPEAKER B"><p>Because each side needs different answers. ▸ STEG needs outages, overloads, tampering and faulty meters. ▸ The family needs to know its battery stopped charging, or its panels lost a third of their power. ▸ And in a power cut, it sees the battery take over.</p></aside>
+</section>
+
+<!-- ================= 3 · HOW IT WORKS (Speaker A) ================= -->
+<section class="scene" id="detect" data-chapter="How it works" data-mood="detect" data-cam="h07" data-dim>
+  <div class="pipe"><span class="cur">Detect</span><span>Investigate</span><span>Decide</span><span>Share</span></div>
+  <div class="col-left" style="width:760px">
+    <p class="eyebrow">Every 15 minutes</p>
+    <h2 class="h-m">The detector flags. And says why.</h2>
+    <p class="lede" data-s="1">XGBoost scores every house across <b>14 anomaly types</b>, from 148 causal features.</p>
+    <div class="card" data-s="2" style="margin-top:22px">
+      <p class="mini-h">House 7 · 23:30 · alarm · SHAP reasons</p>
+      <div class="shap">
+        <div class="bar"><span>no voltage at the meter</span><div class="track"><div class="fill" style="width:92%"></div></div><span class="v">+0.41</span></div>
+        <div class="bar"><span>grid (STEG) available</span><div class="track"><div class="fill" style="width:70%"></div></div><span class="v">+0.29</span></div>
+        <div class="bar"><span>power vs usual at this hour</span><div class="track"><div class="fill" style="width:38%"></div></div><span class="v">+0.12</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="source">Feature names from the detector's SHAP explanations; values illustrative.</p>
+  <aside class="notes" data-who="SPEAKER A"><p>Here's how it works. Every fifteen minutes, ▸ an XGBoost model scores every house across fourteen anomaly types, ▸ and explains each alarm with SHAP.</p></aside>
+</section>
+
+<section class="scene" id="investigate" data-chapter="How it works" data-mood="investigate" data-cam="inv" data-dim>
+  <div class="pipe"><span class="done">Detect</span><span class="cur">Investigate</span><span>Decide</span><span>Share</span></div>
+  <div class="col-left" style="width:760px">
+    <p class="eyebrow violet">An AI agent, nine tools</p>
+    <h2 class="h-m">Then it investigates, like an engineer.</h2>
+    <div class="checks">
+      <div class="check" data-s="1"><span class="ic">1</span>Did the neighbours' voltage drop too?<span class="res green">YES</span></div>
+      <div class="check" data-s="2"><span class="ic">2</span>Does the transformer agree?<span class="res green">YES</span></div>
+      <div class="check" data-s="3"><span class="ic">3</span>Does the house's second meter agree?<span class="res green">YES · real outage</span></div>
+    </div>
+    <p class="leash" data-s="4">It argues, but never decides: only rules measured on labelled data can move a verdict.</p>
+  </div>
+  <aside class="notes" data-who="SPEAKER A"><p>Then an AI agent investigates, like an engineer. ▸ Did the neighbours' voltage drop too? ▸ Does the transformer agree? ▸ Does the second meter agree? ▸ It argues, but never decides: only measured rules move a verdict.</p></aside>
+</section>
+
+<section class="scene" id="decide" data-chapter="How it works" data-mood="decide" data-cam="wide" data-dim>
+  <div class="pipe"><span class="done">Detect</span><span class="done">Investigate</span><span class="cur">Decide</span><span>Share</span></div>
+  <p class="eyebrow green">A deny-by-default policy</p>
+  <h2 class="h-m" style="margin-bottom:24px">Then a policy decides who acts.</h2>
+  <div class="lanes">
+    <div class="lane ai" data-s="1"><span class="tag green">The AI acts alone</span><h3>Only when it's reversible</h3><p class="muted">A frozen meter, confirmed by its own check: flagged automatically, <b style="color:var(--ink)">raw value kept</b>. No wrong bill, no cut-off.</p><p class="ex">House 12 · meter_frozen · flag_sample · auto</p></div>
+    <div class="lane human" data-s="2"><span class="tag amber">Sami decides</span><h3>Anything real, or any doubt</h3><p class="muted">Outage, tampering, overload, disagreement. Explained in plain <b style="color:var(--ink)">English, French or العربية</b>, with the evidence.</p><p class="ex">House 7 · outage · request_inspection · human</p></div>
+  </div>
+  <div class="chain" data-s="3">Every step sealed: <b>turn</b>→<b>tool call</b>→<b>rule</b>→<b>decision</b>→<b>approval</b> · sha256 hash chain · change one line, the chain breaks</div>
+  <aside class="notes" data-who="SPEAKER A"><p>Then a policy decides who acts. ▸ A frozen meter, confirmed by its check: the AI flags it alone, and keeps the raw value. ▸ An outage, tampering, or any doubt: it goes to Sami, explained in English, French or Arabic. ▸ Every step is sealed in a tamper-proof log.</p></aside>
+</section>
+
+<section class="scene" id="share" data-chapter="How it works" data-mood="share" data-cam="far">
+  <div class="pipe"><span class="done">Detect</span><span class="done">Investigate</span><span class="done">Decide</span><span class="cur">Share</span></div>
+  <div class="col-left">
+    <p class="eyebrow">The Noosphere</p>
+    <h2 class="h-m">Districts learn from each other.</h2>
+    <div class="chips">
+      <div class="chip" data-s="1"><span class="dot green"></span>Travels: the cause, the checks that proved it, a signature</div>
+      <div class="chip" data-s="2"><span class="dot red"></span>Never leaves: readings, house ids, operator decisions</div>
+    </div>
+  </div>
+  <aside class="notes" data-who="SPEAKER A"><p>And districts learn from each other: ▸ a reviewed case travels as a lesson. ▸ The readings never leave home.</p></aside>
+</section>
+
+<!-- ================= 4 · THE PRODUCT (Speaker B) ================= -->
+<section class="scene" id="console" data-chapter="The product" data-mood="calm" data-cam="wide" data-dim>
+  <p class="eyebrow">One platform, three workspaces · 1 / 3</p>
+  <h2 class="h-s" style="margin-bottom:18px">Sami's console</h2>
+  <div class="mock" data-s="1">
+    <div class="bar-top"><i></i><i></i><i></i><span class="t">energymind · operator · Feeder LV1 · feeder time 14 Feb 23:45</span></div>
+    <div class="console">
+      <div class="left">
+        <p class="mini-h">The neighbourhood, live</p>
+        <div class="street">
+          <div class="hs"><b>H01</b>0.4 kW</div><div class="hs pv"><b>H02</b>0.0 kW</div><div class="hs"><b>H03</b>1.2 kW</div><div class="hs pv"><b>H04</b>0.1 kW</div><div class="hs"><b>H05</b>0.8 kW</div>
+          <div class="hs"><b>H06</b>0.0 kW</div><div class="hs alarm"><b>H07</b>outage</div><div class="hs"><b>H08</b>0.0 kW</div><div class="hs pv"><b>H09</b>0.3 kW</div><div class="hs"><b>H10</b>0.9 kW</div>
+          <div class="hs pv"><b>H11</b>0.2 kW</div><div class="hs flag"><b>H12</b>flagged</div><div class="hs"><b>H13</b>0.6 kW</div>
+        </div>
+        <p class="mini-h" style="margin-top:18px">Settled today</p>
+        <div class="street" style="grid-template-columns:repeat(3,1fr)">
+          <div class="hs"><b style="color:var(--ok)">11</b>handled automatically</div><div class="hs"><b style="color:var(--energy)">3</b>sent to you</div><div class="hs"><b>0</b>wrong actions</div>
+        </div>
+      </div>
+      <div class="right">
+        <p class="mini-h">Needs you · 1</p>
+        <div class="case"><div class="k">CASE 0412 · H07, H06, H08 · physical cause</div><b>Real outage on the feeder branch</b><br>Neighbours dropped too (−100 %), transformer agrees, second meter agrees. Confidence 0.94.
+          <div class="btns"><span class="btn go">Approve inspection</span><span class="btn no">Reject</span><span class="btn ask">Ask why</span></div></div>
+        <div class="case"><div class="k">CASE 0411 · H12 · closed by the agent</div>Frozen meter confirmed by frozen_run. Flag applied, raw value kept. <span style="color:var(--ok)">Reversible.</span></div>
+        <div class="case"><div class="k">AUDIT</div>chain intact · 1,284 entries · last 23:45:02</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes" data-who="SPEAKER B"><p>One platform, three workspaces. ▸ Sami's console: the live neighbourhood, his cases, the evidence, and one click to approve, reject, or ask why.</p></aside>
+</section>
+
+<section class="scene" id="family" data-chapter="The product" data-mood="pv" data-cam="h12" data-dim>
+  <div style="display:grid;grid-template-columns:1fr 320px;gap:60px;align-items:center;height:100%">
+    <div>
+      <p class="eyebrow amber">One platform, three workspaces · 2 / 3</p>
+      <h2 class="h-m">The family app.</h2>
+      <p class="lede">Their energy, their solar and battery, and only the alerts that concern them, in their language.</p>
+    </div>
+    <div class="phone">
+      <div class="ps">
+        <div class="tile"><span class="mini-h">Now · House 9</span><div class="bigv">0.3 kW from STEG</div>Solar 2.1 kW · battery charging</div>
+        <div class="tile"><span class="mini-h">Battery</span><div class="bigv">74 %</div><div class="batt"><i></i></div>Ready to take over if the power is cut</div>
+        <div class="tile warn"><span class="mini-h">Alert</span><br>Your panels produce 45 % less than your neighbours'. Shading or dirt?</div>
+        <div class="tile alert rtl">تنبيه: البطارية لا تشحن رغم توفر الطاقة الشمسية</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes" data-who="SPEAKER B"><p>The family app: their energy, their solar and battery, and only the alerts that concern them, in their language.</p></aside>
+</section>
+
+<section class="scene" id="techman" data-chapter="The product" data-mood="calm" data-cam="top" data-dim>
+  <p class="eyebrow violet">One platform, three workspaces · 3 / 3</p>
+  <h2 class="h-s" style="margin-bottom:18px">The technical manager watches the system, never the households.</h2>
+  <div class="mock">
+    <div class="bar-top"><i></i><i></i><i></i><span class="t">energymind · inside · system health</span></div>
+    <div class="tm">
+      <div class="tile"><span class="mini-h">Detector</span><div class="kpi">v4 · 15 classes</div>leakage audit: 0 suspect features</div>
+      <div class="tile"><span class="mini-h">Agent</span><div class="kpi">ready</div>gpt-oss-120b · token budget<div class="meter"><i style="width:62%"></i></div></div>
+      <div class="tile"><span class="mini-h">Policy</span><div class="kpi">policy-1.4</div>deny by default · hash pinned per case</div>
+      <div class="tile"><span class="mini-h">Grid graph</span><div class="kpi">13 + 1</div>houses, transformer, cables in Neo4j</div>
+      <div class="tile"><span class="mini-h">Scorecard</span><div class="kpi" style="color:var(--ok)">0 wrong</div>automatic actions, from the audit log</div>
+      <div class="tile"><span class="mini-h">Shared lessons</span><div class="kpi">cards</div>review queue · publish · revoke</div>
+    </div>
+  </div>
+  <aside class="notes" data-who="SPEAKER B"><p>And the technical manager watches the system itself: the models, the grid graph, the policy, and a scorecard built from the audit log.</p></aside>
+</section>
+
+<!-- ================= 5 · UNDER THE HOOD (Speaker B) ================= -->
+<section class="scene" id="arch" data-chapter="Under the hood" data-mood="calm" data-cam="top" data-dim>
+  <p class="eyebrow">Architecture</p>
+  <h2 class="h-s" style="margin-bottom:18px">Five stages, one direction.</h2>
+  <div class="arch">
+    <div class="st" data-s="1"><span class="n">1 · STREAM</span><h3>Feeder clock</h3><p>Scores every house each 15-min step; one incident = one case.</p><div class="svc"><span>replay :8106</span><span>feeder :8101</span></div></div>
+    <div class="st" data-s="2"><span class="n">2 · DETECT</span><h3>XGBoost v4</h3><p>148 causal features, SHAP + LIME, per-type thresholds.</p><div class="svc"><span>detector runtime</span><span>verdict.v1</span></div></div>
+    <div class="st" data-s="3"><span class="n">3 · INVESTIGATE</span><h3>LangGraph agent</h3><p>10 checks, 16-law physics engine, grid graph, past cases.</p><div class="svc"><span>agent :8000</span><span>graph :8107</span></div></div>
+    <div class="st" data-s="4"><span class="n">4 · DECIDE</span><h3>Policy + people</h3><p>Deny by default; approve, reject, override, ask.</p><div class="svc"><span>approvals :8103</span><span>inspection :8108</span></div></div>
+    <div class="st" data-s="5"><span class="n">5 · SHARE</span><h3>Noosphere</h3><p>Reviewed cards, hints never proof; revocable.</p><div class="svc"><span>cases :8102</span><span>Qdrant</span></div></div>
+  </div>
+  <div class="rail"><div><b>Audit</b> · hash-chained, every turn, tool call, rule and decision · a failed write stops the action</div><div><b>Stores</b> · Neo4j · Qdrant · PostgreSQL</div></div>
+  <div class="stack" data-s="6"><span>Python 3.14</span><span>FastAPI</span><span>LangGraph</span><span>Groq gpt-oss-120b</span><span>XGBoost · SHAP · LIME</span><span>Neo4j</span><span>Qdrant</span><span>PostgreSQL</span><span>Docker Compose</span><span>pandapower · SimBench</span></div>
+  <aside class="notes" data-who="SPEAKER B"><p>Under the hood, five stages in one direction: ▸ stream, ▸ detect, ▸ investigate, ▸ decide, ▸ share. ▸ FastAPI services, LangGraph and Groq for the agent, Neo4j for the grid, Qdrant for lessons, all in Docker.</p></aside>
+</section>
+
+<section class="scene" id="rules" data-chapter="Under the hood" data-mood="calm" data-cam="wide" data-dim>
+  <p class="eyebrow">Guarantees, enforced by tests</p>
+  <h2 class="h-m">Rules no part may break.</h2>
+  <div class="rules">
+    <div class="rule" data-s="1"><span class="k">1</span>The detector's label and confidence are never changed downstream.</div>
+    <div class="rule" data-s="2"><span class="k">2</span>Text never moves a cause. Writing "ruled out" rules nothing out.</div>
+    <div class="rule" data-s="2"><span class="k">3</span>Nothing runs without a policy decision and an audit record.</div>
+    <div class="rule" data-s="2"><span class="k">4</span>Only reversible actions are automatic.</div>
+    <div class="rule" data-s="2"><span class="k">5</span>An action runs at most once; the first decision wins.</div>
+    <div class="rule" data-s="2"><span class="k">6</span>Every case ends in a proposal or a safe state, never silence.</div>
+    <div class="rule" data-s="3"><span class="k">7</span>The truth never reaches the agent. A test guards it.</div>
+  </div>
+  <aside class="notes" data-who="SPEAKER B"><p>And seven rules no part may break. ▸ The detector's answer is never changed. ▸ Text never moves a verdict. ▸ And the truth never reaches the agent: a test guards it.</p></aside>
+</section>
+
+<!-- ================= 6 · WHY ENERGYMIND (Speaker B) ================= -->
+<section class="scene" id="why" data-chapter="Why EnergyMind" data-mood="calm" data-cam="right" data-dim>
+  <p class="eyebrow">Why EnergyMind</p>
+  <h2 class="h-m">So why EnergyMind?</h2>
+  <div class="pillars">
+    <div class="pillar" data-s="1"><div class="ico">⚡</div><h3>Physics, not just patterns</h3><p>A second meter and 16 grid laws check every alarm, so a real event is told from a data problem.</p></div>
+    <div class="pillar" data-s="2"><div class="ico">🔗</div><h3>AI on a leash</h3><p>The agent chooses what to look at. Measured rules move the verdict; every number it writes is checked.</p></div>
+    <div class="pillar" data-s="3"><div class="ico">↩</div><h3>Automatic only when reversible</h3><p>A flag keeps the raw value. Anything that touches a customer or an asset needs a person.</p></div>
+    <div class="pillar" data-s="4"><div class="ico">🛡</div><h3>Shared learning, private data</h3><p>Districts share lessons, never readings. Built for human oversight from day one.</p></div>
+  </div>
+  <aside class="notes" data-who="SPEAKER B"><p>So why EnergyMind? ▸ Physics, not just patterns. ▸ AI on a leash. ▸ Automatic only when it's reversible. ▸ And shared learning, without shared data.</p></aside>
+</section>
+
+<section class="scene" id="proof" data-chapter="Why EnergyMind" data-mood="ok" data-cam="wide" data-dim>
+  <p class="eyebrow green">Measured on weeks the model never saw</p>
+  <h2 class="h-m">And we measured it.</h2>
+  <div class="stats">
+    <div class="stat" data-s="1"><div class="num cyan">32 / 32</div><div class="lbl">real outages detected<small>v4 detector, 4 held-out test blocks</small></div></div>
+    <div class="stat" data-s="2"><div class="num green">40 → 0</div><div class="lbl">wrong automatic repairs vs the rule-based approach<small>agent benchmark · on v3: 1 → 0</small></div></div>
+    <div class="stat" data-s="3"><div class="num amber">4 in 10</div><div class="lbl">automatic closures would be wrong on the hardest data, so we don't allow them<small>belief calibration with hard negatives</small></div></div>
+  </div>
+  <p class="source">results/detector/v4_test.json · results/stand-ins/agent_eval_real.json · results/agent/ml_impact_agent.json · results/agent/belief_calibration.json</p>
+  <aside class="notes" data-who="SPEAKER B"><p>And we measured it, on weeks the model never saw. ▸ Thirty-two outages out of thirty-two. ▸ Wrong automatic repairs: from forty to zero. ▸ And where closing alone would be wrong four times in ten, we simply don't allow it.</p></aside>
+</section>
+
+<!-- ================= 7 · BUSINESS & CLOSE (Speaker A) ================= -->
+<section class="scene" id="business" data-chapter="Business" data-mood="scale" data-cam="far">
+  <p class="eyebrow amber">Business</p>
+  <h2 class="h-m">Our first customer is STEG.</h2>
+  <div class="rows" style="width:880px">
+    <div class="row" data-s="1"><div class="big cyan">4 M</div><div class="txt">smart meters by 2029: <b>every one is a data stream to trust</b>. 500,000 this year.</div></div>
+    <div class="row" data-s="2"><div class="big amber">≈ 100 M</div><div class="txt">TND a year for <b>each point of theft recovered</b> (700 M ÷ 7 points).</div></div>
+    <div class="row" data-s="3"><div class="big">per meter</div><div class="txt">STEG pays a yearly licence per meter. The <b>family app is free</b>, with a premium for solar homes.</div></div>
+    <div class="row" data-s="4"><div class="big green">≈ 1 ¢</div><div class="txt">of AI per investigation: open model on Groq, ~33k tokens. One workstation runs a feeder.</div></div>
+  </div>
+  <aside class="notes" data-who="SPEAKER A"><p>Our first customer is STEG: ▸ four million smart meters by 2029, each one a data stream to trust. ▸ Every point of theft recovered is worth about a hundred million dinars a year. ▸ STEG pays per meter; the family app is free. ▸ And the AI costs about one cent per case.</p></aside>
+</section>
+
+<section class="scene" id="roadmap" data-chapter="Business" data-mood="scale" data-cam="far">
+  <p class="eyebrow">Next</p>
+  <h2 class="h-m">From one feeder to the country.</h2>
+  <div class="road">
+    <div class="stop"><span class="pin">1</span><h3>Shadow pilot</h3><p>One STEG feeder. EnergyMind advises; nothing acts. We measure against reality.</p></div>
+    <div class="stop" data-s="1"><span class="pin">2</span><h3>A district</h3><p>Automatic flags switched on, sharing between feeders, the family app.</p></div>
+    <div class="stop" data-s="2"><span class="pin">3</span><h3>The country</h3><p>Every new smart meter arrives with judgment built in.</p></div>
+  </div>
+  <aside class="notes" data-who="SPEAKER A"><p>Next: a shadow pilot on one STEG feeder, ▸ then a district, ▸ then the country.</p></aside>
+</section>
+
+<section class="scene" id="close" data-chapter="Business" data-mood="calm" data-cam="wide">
+  <div class="col-left">
+    <p class="eyebrow amber">Back to Sami</p>
+    <h2 class="h-l">His technicians no longer knock on doors.</h2>
+    <p class="lede" data-s="1" style="font-size:30px">And now, he can <b class="cyan">trust</b> what the meters say.</p>
+  </div>
+  <aside class="notes" data-who="SPEAKER A"><p>So, back to Sami. His technicians no longer knock on doors. ▸ And now, he can trust what the meters say.</p></aside>
+</section>
+
+<section class="scene" id="thanks" data-chapter="Business" data-mood="ok" data-cam="far">
+  <div class="col-left">
+    <div class="logo"><svg><use href="#mark"/></svg><span class="word">EnergyMind Tunisia</span></div>
+    <h2 class="h-m" style="margin-top:40px">Smart meters give STEG eyes.<br><span class="cyan">We give them judgment.</span></h2>
+    <p class="lede">Thank you.</p>
+  </div>
+  <aside class="notes" data-who="SPEAKER A"><p>EnergyMind. Smart meters give STEG eyes; we give them judgment. Thank you.</p></aside>
+</section>
+
+<!-- ================= AFTER THE THANK-YOU ================= -->
+<section class="scene" id="tryit" data-chapter="Try it" data-mood="calm" data-cam="h07">
+  <div class="col-left">
+    <p class="eyebrow green">Try it live</p>
+    <h2 class="h-m">Break a meter yourself.</h2>
+    <p class="lede">Freeze it, drop it, tamper with it. Watch the detector flag it and the agent investigate. The truth is shown only after the agent's proposal.</p>
+    <div class="chips">
+      <div class="chip"><span class="dot cyan"></span>http://127.0.0.1:8000/platform <i>Live · Try it</i></div>
+      <div class="chip"><span class="dot amber"></span>Demo: house 7 to Sami, house 12 handled alone <i>3 min</i></div>
+    </div>
+  </div>
+  <aside class="notes" data-who="DEMO"><p>Leave this on screen after the thank-you, then switch to the platform for the three-minute demo: house 7 (outage, to a person), house 12 (frozen meter, handled alone), then Try it if time allows.</p></aside>
+</section>
+
+<section class="scene" id="b-detector" data-chapter="Backup" data-mood="calm" data-cam="top" data-dim>
+  <span class="backup-tag">BACKUP</span>
+  <p class="eyebrow">Backup · the detector, honestly</p>
+  <h2 class="h-s">Per anomaly type, on 4 held-out blocks (69,888 house-steps)</h2>
+  <table class="t">
+    <tr><th>Type</th><th>Precision</th><th>Recall</th><th>F1</th><th>Events found</th><th>Type</th><th>Precision</th><th>Recall</th><th>F1</th><th>Events</th></tr>
+    <tr><td>localized_grid_outage</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">32/32</td><td>pv_partial_shading</td><td class="n">0.56</td><td class="n">0.89</td><td class="n">0.69</td><td class="n">4/4</td></tr>
+    <tr><td>falsified_replay</td><td class="n">1.00</td><td class="n">0.99</td><td class="n">0.99</td><td class="n">5/5</td><td>battery_charge_failure</td><td class="n">0.99</td><td class="n">0.53</td><td class="n">0.69</td><td class="n">4/5</td></tr>
+    <tr><td>transformer_overload</td><td class="n">0.84</td><td class="n">0.98</td><td class="n">0.91</td><td class="n">52/52</td><td>meter_dropout</td><td class="n">0.39</td><td class="n">0.84</td><td class="n">0.54</td><td class="n">6/7</td></tr>
+    <tr><td>sustained_undervoltage</td><td class="n">0.77</td><td class="n">1.00</td><td class="n">0.87</td><td class="n">52/52</td><td>meter_frozen</td><td class="n">0.61</td><td class="n">0.42</td><td class="n">0.49</td><td class="n">5/7</td></tr>
+    <tr><td>voltage_sensor_fault</td><td class="n">0.96</td><td class="n">0.74</td><td class="n">0.84</td><td class="n">6/6</td><td>meter_drift</td><td class="n">0.52</td><td class="n">0.27</td><td class="n">0.35</td><td class="n">3/6</td></tr>
+    <tr><td>meter_noise</td><td class="n">0.82</td><td class="n">0.70</td><td class="n">0.75</td><td class="n">6/6</td><td>meter_bias_current</td><td class="n">0.23</td><td class="n">0.33</td><td class="n">0.28</td><td class="n">5/6</td></tr>
+    <tr><td>falsified_under_report</td><td class="n">0.58</td><td class="n">0.99</td><td class="n">0.73</td><td class="n">6/6</td><td>battery_discharge_failure</td><td class="n">0.42</td><td class="n">0.13</td><td class="n">0.20</td><td class="n">3/7</td></tr>
+  </table>
+  <p class="lede" style="font-size:18px;max-width:1100px">Macro F1 0.67 · alarm precision 0.79 · 87 % of events found · 0.89 false alarms per house-day · alarms on 181 of 404 hard negatives. The weak spots are exactly what the investigation layer absorbs.</p>
+  <aside class="notes" data-who="BACKUP"><p>For "how good is the detector?". Grid events and replay are near perfect; subtle sensor faults are weak, and we say so. That is why the agent tests every alarm against physics before anything acts.</p></aside>
+</section>
+
+<section class="scene" id="b-escalation" data-chapter="Backup" data-mood="decide" data-cam="top" data-dim>
+  <span class="backup-tag">BACKUP</span>
+  <p class="eyebrow">Backup · who decides, case by case</p>
+  <h2 class="h-s">The escalation logic</h2>
+  <div class="flow">
+    <div class="fq"><div class="q">Did the lead's own check confirm a meter or data fault, alone?</div><span class="y">yes →</span><div class="a ok">AI, within policy: reversible flag; case closes</div></div>
+    <div class="fq"><div class="q">Does a check contradict the model's suspect?</div><span class="y">yes →</span><div class="a h">Person · model disagrees · flag + inspection</div></div>
+    <div class="fq"><div class="q">Does a physical cause remain? (outage, overload, voltage, equipment)</div><span class="y">yes →</span><div class="a h">Person · physical cause · flag + inspection</div></div>
+    <div class="fq"><div class="q">Several cause families still open after the checks?</div><span class="y">yes →</span><div class="a h">Person · ambiguous · flag + inspection</div></div>
+    <div class="fq"><div class="q">Falsified reporting ≥ 5 %, or a repair beyond the flag?</div><span class="y">yes →</span><div class="a h">Person reviews the repair</div></div>
+    <div class="fq"><div class="q">No model, quota spent, or deadline passed</div><span class="y">→</span><div class="a h">Safe minimum: flag + inspection, reason shown</div></div>
+  </div>
+  <aside class="notes" data-who="BACKUP"><p>For "when does the AI act alone?". Only when its own check confirms a meter fault, and only with a reversible flag. Guards on top: abstain below 0.55 confidence; over-trust guard (≥ 0.90 on fewer than 2 sources goes to review); under-trust guard (3 low-confidence detections in 24 h add an inspection).</p></aside>
+</section>
+
+<section class="scene" id="b-cost" data-chapter="Backup" data-mood="scale" data-cam="far" data-dim>
+  <span class="backup-tag">BACKUP</span>
+  <p class="eyebrow">Backup · cost and deployment</p>
+  <h2 class="h-s">What it takes to run</h2>
+  <div class="grid3" style="margin-top:26px">
+    <div class="card"><h3>Per investigation</h3><ul><li><b>~33k</b>&nbsp;tokens (median; p95 65k)</li><li><b>8</b>&nbsp;model calls (median)</li><li><b>≈ 1 ¢</b>&nbsp;at Groq open-model prices</li></ul></div>
+    <div class="card"><h3>Deployment</h3><ul><li>One command: <b>scripts/up.ps1</b></li><li>Docker Compose: Neo4j, Qdrant, PostgreSQL</li><li>All ports on 127.0.0.1; keys per role</li></ul></div>
+    <div class="card"><h3>Continuous learning</h3><ul><li>New detector = a config change, not code</li><li>Studies rerun per site: thresholds, tolerances</li><li>v4 integration took <b>one day</b></li></ul></div>
+  </div>
+  <p class="lede" style="font-size:18px;max-width:1100px">Free tier: about 5 investigations a day per key; several keys or a paid tier remove the limit. Without a model, every case still ends safely: flag plus inspection.</p>
+  <aside class="notes" data-who="BACKUP"><p>For the business-scope bonus: running cost, deployment and continuous training. Numbers from results/agent/running_cost.json and the architecture reference.</p></aside>
+</section>
+
+<section class="scene" id="b-limits" data-chapter="Backup" data-mood="dark" data-cam="wide" data-dim>
+  <span class="backup-tag">BACKUP</span>
+  <p class="eyebrow amber">Backup · what we do not claim</p>
+  <h2 class="h-s">A trust layer that overclaims is not a trust layer.</h2>
+  <div class="grid2" style="margin-top:26px">
+    <div class="card"><ul><li><b>Simulated data.</b>&nbsp;A SimBench feeder with injected faults, not STEG field data.</li><li><b>One feeder, 13 houses.</b>&nbsp;Rerun the studies on any other.</li><li><b>Little automation on the hardest data.</b>&nbsp;Safety is bought with human attention.</li></ul></div>
+    <div class="card"><ul><li><b>Free-tier latency.</b>&nbsp;3 to 10 minutes per full investigation; a paid tier is far faster.</li><li><b>Peer exchange is a design.</b>&nbsp;Sharing runs live within one site.</li><li><b>The inspector is simulated.</b>&nbsp;It answers from the dataset's labels.</li></ul></div>
+  </div>
+  <aside class="notes" data-who="BACKUP"><p>For "is this real?". Say it before they do: simulated feeder, measured honestly, built to plug into STEG's data in a shadow pilot.</p></aside>
+</section>
+
+</main>
+
+<div id="notesbox"></div>
+<div id="chrome"><div id="chapters"></div><span id="hint">→ or click · N notes · P presenter · F full screen</span><span id="counter"></span></div>
+<div id="progress"></div>
+
+<div id="presenter">
+  <div><div class="now"></div></div>
+  <div class="meta"><div class="timer">0:00</div><div class="pos"></div><div class="nextup"></div><div>→ / space: next · ← back · R: reset timer</div></div>
+</div>
+
+<script type="module" src="world.js"></script>
+<script type="module" src="deck.js"></script>
+</body>
+</html>
